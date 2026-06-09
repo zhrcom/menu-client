@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-menu-style="clear">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A professional interactive digital restaurant menu with QR access, dynamic dishes, filters, language controls, and accessible responsive design."
+    />
+    <title>Maison Citrine Digital Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" defer></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="js/menu-data.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BIbIuF6Q.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#menuGrid" data-i18n="accessibility.skip">Skip to menu</a>
+
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand-mark" href="#top" aria-label="Maison Citrine home">
+          <span class="brand-symbol" aria-hidden="true">MC</span>
+          <span>
+            <strong>Maison Citrine</strong>
+            <small data-i18n="header.subtitle">Seasonal table</small>
+          </span>
+        </a>
+
+        <div class="nav-actions" aria-label="Menu tools">
+          <label class="select-control">
+            <span class="visually-hidden" data-i18n="controls.language">Language</span>
+            <i data-lucide="languages" aria-hidden="true"></i>
+            <select id="languageSelect" aria-label="Language">
+              <option value="en">EN</option>
+              <option value="fr">FR</option>
+              <option value="ar">AR</option>
+            </select>
+          </label>
+
+          <button class="icon-button" id="themeToggle" type="button">
+            <i data-lucide="moon" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="controls.theme">Toggle theme</span>
+          </button>
+
+          <a class="qr-button menu-shortcut" href="#menuTitle" aria-label="Open menu">
+            <i data-lucide="utensils" aria-hidden="true"></i>
+            <span data-i18n="header.menu">Menu</span>
+          </a>
+
+          <button class="qr-button" id="qrButton" type="button" aria-haspopup="dialog">
+            <i data-lucide="qr-code" aria-hidden="true"></i>
+            <span data-i18n="header.qr">QR code</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="menu-hero" aria-labelledby="restaurantTitle">
+        <div class="hero-copy">
+          <p class="kicker" data-i18n="hero.kicker">Interactive digital menu</p>
+          <h1 id="restaurantTitle">Maison Citrine</h1>
+          <p class="hero-text" data-i18n="hero.text">
+            Fresh Mediterranean plates, bright Moroccan produce, and a menu that feels simple on every phone.
+          </p>
+
+          <ul class="service-strip" aria-label="Restaurant service information">
+            <li>
+              <i data-lucide="clock-3" aria-hidden="true"></i>
+              <span data-i18n="hero.hours">12:00 to 23:30</span>
+            </li>
+            <li>
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span data-i18n="hero.location">Casablanca service</span>
+            </li>
+            <li>
+              <i data-lucide="leaf" aria-hidden="true"></i>
+              <span data-i18n="hero.options">Vegetarian options</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-gallery" aria-label="Featured dishes">
+          <img
+            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=82"
+            alt="Colorful seasonal salad with greens and citrus"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=900&q=82"
+            alt="Grilled fish with herbs and vegetables"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=82"
+            alt="Plated dessert with cream and berries"
+          />
+        </div>
+      </section>
+
+      <section class="controls-panel" aria-label="Menu filters">
+        <div class="search-control">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            data-i18n-placeholder="controls.search"
+            placeholder="Search dishes, ingredients, tags"
+          />
+        </div>
+
+        <div class="filter-tools">
+          <div class="category-group">
+            <span class="filter-label" data-i18n="controls.categories">Categories</span>
+            <div class="chip-row" id="categoryFilters" role="tablist" aria-label="Menu categories"></div>
+          </div>
+
+          <label class="dish-type-control" for="dishTypeFilter">
+            <span data-i18n="controls.dishType">Dish type</span>
+            <select id="dishTypeFilter">
+              <option value="all" data-i18n="types.all">All types</option>
+              <option value="vegetarian" data-i18n="types.vegetarian">Vegetarian</option>
+              <option value="seafood" data-i18n="types.seafood">Seafood</option>
+              <option value="spicy" data-i18n="types.spicy">Spicy</option>
+              <option value="signature" data-i18n="types.signature">Signature</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="style-preview-control">
+          <div>
+            <span class="filter-label" data-i18n="styles.label">Style examples</span>
+            <p data-i18n="styles.text">Clear menu directions for client preview.</p>
+          </div>
+          <div class="style-switcher" id="styleSwitcher" role="tablist" aria-label="Menu style examples"></div>
+        </div>
+      </section>
+
+      <section class="menu-section" aria-labelledby="menuTitle">
+        <div class="section-heading">
+          <div>
+            <p class="kicker" data-i18n="menu.kicker">Chef edited</p>
+            <h2 id="menuTitle" data-i18n="menu.title">Today's menu</h2>
+          </div>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <i data-lucide="utensils-crossed" aria-hidden="true"></i>
+          <h3 data-i18n="empty.title">No dishes found</h3>
+          <p data-i18n="empty.text">Try another category, dish type, or search term.</p>
+        </div>
+      </section>
+
+      <section class="skills-section" aria-labelledby="skillsTitle">
+        <!-- Skills Hero Banner -->
+        <div class="skills-hero" aria-label="Skills showcase banner">
+          <div class="skills-hero-overlay"></div>
+          <div class="skills-hero-content">
+            <p class="kicker" data-i18n="skills.kicker">Professional skills display</p>
+            <h2 id="skillsTitle" data-i18n="skills.title">Skills used in this project</h2>
+          </div>
+        </div>
+
+        <!-- Animated Stats -->
+        <div class="stats-row" id="statsRow" aria-label="Project statistics"></div>
+
+        <!-- Premium Skill Cards -->
+        <div class="skills-grid-premium" id="skillsGrid"></div>
+
+        <!-- Tech Stack -->
+        <div class="tech-stack-section">
+          <h3 class="tech-stack-title" data-i18n="skills.techTitle">Technologies & Tools</h3>
+          <div class="tech-stack-grid" id="techStackGrid" aria-label="Technologies used"></div>
+        </div>
+
+        <!-- Video Showcase -->
+        <div class="video-showcase" id="videoShowcase" aria-label="Project demo">
+          <div class="video-showcase-header">
+            <h3 id="videoTitle"></h3>
+            <p id="videoSubtitle"></p>
+          </div>
+          <div class="video-frame" id="videoFrame">
+            <img id="videoPoster" src="" alt="Menu demo preview" loading="lazy" />
+            <button class="video-play-btn" id="videoPlayBtn" type="button" aria-label="Play demo video">
+              <i data-lucide="play" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="app-dialog qr-dialog" id="qrDialog" aria-labelledby="qrTitle">
+      <div class="dialog-card">
+        <button class="dialog-close icon-button" type="button" data-close-dialog aria-label="Close dialog">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+        <p class="kicker" data-i18n="qr.kicker">Table ready</p>
+        <h2 id="qrTitle" data-i18n="qr.title">Scan to open this menu</h2>
+        <canvas id="qrCanvas" width="220" height="220" aria-label="QR code for this menu"></canvas>
+        <p class="dialog-copy" id="qrUrl"></p>
+        <button class="primary-button" id="copyLinkButton" type="button">
+          <i data-lucide="copy" aria-hidden="true"></i>
+          <span data-i18n="qr.copy">Copy menu link</span>
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog dish-dialog" id="dishDialog" aria-labelledby="dishDialogTitle">
+      <div class="dialog-card dish-dialog-card">
+        <button class="dialog-close icon-button" type="button" data-close-dialog aria-label="Close dialog">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+        <div class="dish-dialog-media">
+          <video id="dishDialogVideo" hidden muted playsinline loop preload="metadata"></video>
+          <img id="dishDialogImage" src="" alt="" />
+        </div>
+        <div class="dish-dialog-copy">
+          <p class="kicker" id="dishDialogCategory"></p>
+          <h2 id="dishDialogTitle"></h2>
+          <p id="dishDialogDescription"></p>
+          <div class="bundle-block" id="dishDialogBundle" hidden></div>
+          <div class="tag-row" id="dishDialogTags"></div>
+          <strong class="dialog-price" id="dishDialogPrice"></strong>
+        </div>
+      </div>
+    </dialog>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/212668957769"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contact WhatsApp 0668957769"
+      title="WhatsApp 0668957769"
+    >
+      <span class="whatsapp-icon" aria-hidden="true">
+        <svg class="whatsapp-logo" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+          <path
+            d="M16 3.4c-6.8 0-12.4 5.4-12.4 12.1 0 2.2.6 4.3 1.7 6.1l-1.5 5.8 6-1.5c1.8 1 3.9 1.6 6.1 1.6 6.8 0 12.4-5.4 12.4-12.1S22.8 3.4 16 3.4Zm0 21.8c-1.9 0-3.7-.5-5.2-1.5l-.4-.2-3.5.9.9-3.4-.3-.5c-1-1.5-1.5-3.3-1.5-5.1 0-5.4 4.5-9.8 10-9.8s10 4.4 10 9.8-4.5 9.8-10 9.8Zm5.5-7.3c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.3 5.3 4.6.7.3 1.3.5 1.8.6.8.2 1.4.2 2 0 .6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"
+          />
+        </svg>
+      </span>
+    </a>
+
+    <footer class="site-footer">
+      <p data-i18n="footer.text">Built for fast QR access, easy updates, and accessible browsing.</p>
+    </footer>
+  </body>
+</html>
